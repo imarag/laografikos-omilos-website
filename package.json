@@ -1,0 +1,13 @@
+{
+  "name": "laografikos-omilos-website",
+  "private": true,
+  "scripts": {
+    "dev": "tailwindcss -i src/site.css -o css/site.css --watch",
+    "build": "tailwindcss -i src/site.css -o css/site.css --minify"
+  },
+  "devDependencies": {
+    "@tailwindcss/cli": "^4.3.5",
+    "daisyui": "^5.8.3",
+    "tailwindcss": "^4.3.5"
+  }
+}
