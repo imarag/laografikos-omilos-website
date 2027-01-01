@@ -1,0 +1,36 @@
+/* The colours of the whole page: cream, deep red, near-black and sand.
+   To change them, make a theme at https://daisyui.com/theme-generator/ and
+   replace this block with the generated one. Keep name: "omilos". */
+@plugin "daisyui/theme" {
+  name: "omilos";
+  default: true;
+  color-scheme: light;
+  --color-base-100: #f8f2e6;
+  --color-base-200: #f0e7d6;
+  --color-base-300: #d8ccb5;
+  --color-base-content: #14171f;
+  --color-primary: #86101a;
+  --color-primary-content: #ffffff;
+  --color-secondary: #e8cebd;
+  --color-secondary-content: #14171f;
+  --color-accent: #785b52;
+  --color-accent-content: #ffffff;
+  --color-neutral: #14171f;
+  --color-neutral-content: #ffffff;
+  --color-info: #1f4e79;
+  --color-info-content: #ffffff;
+  --color-success: #2f6b3c;
+  --color-success-content: #ffffff;
+  --color-warning: #8a5a00;
+  --color-warning-content: #ffffff;
+  --color-error: #a3200d;
+  --color-error-content: #ffffff;
+  --radius-selector: 0.1875rem;
+  --radius-field: 0.1875rem;
+  --radius-box: 0.1875rem;
+  --size-selector: 0.25rem;
+  --size-field: 0.25rem;
+  --border: 1px;
+  --depth: 0;
+  --noise: 0;
+}

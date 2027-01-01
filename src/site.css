@@ -1,0 +1,117 @@
+@import "tailwindcss" source(none);
+@import "./theme.css";
+@source "../index.html";
+@source "../js";
+
+/* The built-in daisyUI themes that can be tried. Any other name from
+   daisyui.com/docs/themes can be added to this list. */
+@plugin "daisyui" {
+  themes: light, retro, cupcake, autumn, lemonade, garden, caramellatte;
+}
+
+@theme {
+  --font-sans: Roboto, "Segoe UI", Arial, sans-serif;
+  --font-display: "GFS Didot", Didot, "Times New Roman", serif;
+  --text-title: clamp(2.25rem, 4.8vw, 3.875rem);
+  --text-title--line-height: 1.1;
+  --text-row: clamp(1.75rem, 2.8vw, 2.375rem);
+  --text-row--line-height: 1.1;
+  --text-say: clamp(2.125rem, 4.6vw, 4rem);
+  --text-say--line-height: 1.05;
+  --ease-line: cubic-bezier(0.65, 0, 0.2, 1);
+}
+
+@utility band {
+  padding: clamp(4rem, 9vw, 8rem) max(5vw, 1rem);
+}
+@utility gutter {
+  padding-inline: max(5vw, 1rem);
+}
+
+/* the small spaced-out word that opens a section */
+@utility eyebrow {
+  font-size: 0.8125rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  opacity: 0.65;
+}
+
+/* a soft dark edge that keeps text and icons readable over video and photos */
+@utility text-lift {
+  text-shadow: 0 0 3px --alpha(var(--shade) / 60%), 0 1px 12px --alpha(var(--shade) / 80%);
+}
+
+@layer base {
+  /* the theme's neutral, always dark enough to lie over a picture */
+  :root { --shade: color-mix(in oklab, var(--color-neutral) 35%, black); }
+  html {
+    scroll-padding-top: 4rem;
+  }
+  body {
+    overflow-x: clip;
+    font-size: 1.0625rem;
+    line-height: 1.55;
+  }
+  h1, h2, h3 {
+    font-family: var(--font-display);
+    text-wrap: balance;
+  }
+  :focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 3px;
+  }
+}
+
+/* What Tailwind has no class for: the shade over the hero and the picture reveals */
+@layer components {
+  /* Top bar over the video: a dark band behind it, not a shadow on the letters.
+     It only shows while the bar is see-through. */
+  #bar:not([data-solid])::before {
+    content: ""; position: absolute; inset-inline: 0; top: 0; z-index: -1;
+    height: 10rem; pointer-events: none;
+    background: linear-gradient(
+      --alpha(var(--shade) / 80%),
+      --alpha(var(--shade) / 52%) 40%,
+      --alpha(var(--shade) / 20%) 72%,
+      transparent);
+  }
+
+  #hero { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 100%; }
+  @media (max-width: 760px), (max-aspect-ratio: 1/1) {
+    #hero { object-position: 40% 50%; }
+  }
+  /* The video keeps its own colours. Only the foot of it goes dark, deep
+     enough to hold the whole title block. The top and the middle stay clear. */
+  .stage::before {
+    content: ""; position: absolute; inset: 0; z-index: 1;
+    background: linear-gradient(to top,
+      --alpha(var(--shade) / 92%) 0%,
+      --alpha(var(--shade) / 80%) 13%,
+      --alpha(var(--shade) / 56%) 25%,
+      --alpha(var(--shade) / 26%) 36%,
+      --alpha(var(--shade) / 7%) 44%,
+      transparent 52%);
+  }
+
+  /* dances: the new picture ([data-on]) is drawn across the old one ([data-was]) */
+  .reel > :is(img, video) { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; visibility: hidden; }
+  .reel > [data-was] { visibility: visible; }
+  .reel > [data-on] { visibility: visible; z-index: 1; animation: wipe 0.75s var(--ease-line) both; }
+  .reel > img[data-was] { animation: settle 7s cubic-bezier(0.2, 0.6, 0.3, 1) both; }
+  .reel > img[data-on] { animation: wipe 0.75s var(--ease-line) both, settle 7s cubic-bezier(0.2, 0.6, 0.3, 1) both; }
+  .lines > * { grid-area: 1 / 1; visibility: hidden; }
+  .lines > [data-on] { visibility: visible; animation: rise 0.5s 0.2s both; }
+
+  /* photos that open up the first time they come into view */
+  .unfold { opacity: 0; }
+  .unfold[data-seen] { opacity: 1; animation: unfold 1.1s var(--ease-line) both; }
+
+  @media (prefers-reduced-motion: reduce) {
+    .unfold { opacity: 1; }
+    .reel > *, .lines > *, .unfold { animation: none !important; }
+  }
+}
+@keyframes wipe { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0); } }
+@keyframes settle { from { transform: scale(1.14); } to { transform: none; } }
+@keyframes rise { from { opacity: 0; transform: translateY(10px); } }
+@keyframes unfold { from { clip-path: inset(0 0 100% 0); } to { clip-path: inset(0); } }
