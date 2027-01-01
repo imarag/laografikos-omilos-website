@@ -1,21 +1,22 @@
-/* The colours of the whole page: cream, deep red, near-black and sand.
+/* The colours of the whole page: the ones on the group's poster:
+   warm white, burgundy, gold, black, and the navy of the waistcoats.
    To change them, make a theme at https://daisyui.com/theme-generator/ and
    replace this block with the generated one. Keep name: "omilos". */
 @plugin "daisyui/theme" {
   name: "omilos";
   default: true;
   color-scheme: light;
-  --color-base-100: #f8f2e6;
-  --color-base-200: #f0e7d6;
-  --color-base-300: #d8ccb5;
-  --color-base-content: #14171f;
-  --color-primary: #86101a;
+  --color-base-100: #fdfaf5;
+  --color-base-200: #f6eee1;
+  --color-base-300: #e3d5bb;
+  --color-base-content: #181212;
+  --color-primary: #81040f;
   --color-primary-content: #ffffff;
-  --color-secondary: #e8cebd;
-  --color-secondary-content: #14171f;
-  --color-accent: #785b52;
-  --color-accent-content: #ffffff;
-  --color-neutral: #14171f;
+  --color-secondary: #f0e0c0;
+  --color-secondary-content: #181212;
+  --color-accent: #bf881d;
+  --color-accent-content: #181212;
+  --color-neutral: #292445;
   --color-neutral-content: #ffffff;
   --color-info: #1f4e79;
   --color-info-content: #ffffff;

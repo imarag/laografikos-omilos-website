@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <!-- data-theme picks the daisyUI theme. The colours are in src/theme.css. -->
-<html lang="el" data-theme="retro">
+<html lang="el" data-theme="omilos">
 <head>
   <meta charset="utf-8">
   <title>Λαογραφικός Όμιλος Χανίων — Μαθήματα κρητικών χορών</title>
@@ -44,78 +44,83 @@
   </header>
 
   <main>
-    <!-- Opening: a video that plays by itself, without sound, in a loop -->
+    <!-- Opening: a video that plays by itself, without sound, in a loop. -->
     <section id="top" class="stage relative h-svh overflow-hidden bg-neutral text-neutral-content">
       <video id="hero" autoplay muted loop playsinline poster="hero/harbour.jpg" src="hero/harbour.mp4" aria-label="Χορευτές με κρητικές φορεσιές χορεύουν στο παλιό λιμάνι των Χανίων"></video>
-      <div class="gutter absolute bottom-8 left-0 z-2 max-w-[46rem] lg:bottom-14">
-        <p class="eyebrow text-lift mb-3.5" data-en="Chania, Crete · since 1984">Χανιά, Κρήτη · από το 1984</p>
+      <div class="gutter absolute bottom-8 left-0 z-2 max-w-[62rem] lg:bottom-14">
+        <p class="eyebrow text-lift mb-3.5 opacity-100!" data-en="Chania, Crete · since 1984">Χανιά, Κρήτη · από το 1984</p>
         <h1 lang="el" class="text-say text-lift">Λαογραφικός Όμιλος Χανίων</h1>
-        <p class="text-lift mt-4 mb-6 text-lg xl:text-xl" data-en="Dancing the dances of Crete in Chania since 1984.">Χορεύουμε τους χορούς της Κρήτης στα Χανιά, από το 1984.</p>
-        <div class="flex flex-wrap gap-3">
-          <a class="btn btn-primary max-md:h-11 md:btn-lg" href="#classes" data-en="Try a class">Δοκίμασε ένα μάθημα</a>
-          <a class="btn btn-outline border-neutral-content text-neutral-content hover:border-neutral-content hover:bg-neutral-content hover:text-neutral max-md:h-11 md:btn-lg" href="#photos" data-en="See us dance">Δες μας να χορεύουμε</a>
+        <p class="text-lift mt-4 mb-6 text-lg" data-en="Dancing the dances of Crete in Chania since 1984.">Χορεύουμε τους χορούς της Κρήτης στα Χανιά, από το 1984.</p>
+        <div class="flex flex-wrap gap-2 sm:gap-3">
+          <a class="btn btn-primary max-md:h-11 max-sm:flex-1 max-sm:px-2.5 max-sm:text-[0.8125rem]" href="#classes" data-en="Try a class">Δοκίμασε ένα μάθημα</a>
+          <a class="btn btn-outline border-neutral-content text-neutral-content hover:border-neutral-content hover:bg-neutral-content hover:text-neutral max-md:h-11 max-sm:flex-1 max-sm:px-2.5 max-sm:text-[0.8125rem]" href="#photos" data-en="See us dance">Δες μας να χορεύουμε</a>
         </div>
       </div>
       <button id="hero-stop" class="btn btn-square absolute top-20 right-[max(5vw,1rem)] z-2 size-11 border-neutral-content/60 bg-neutral/60 text-neutral-content"></button>
     </section>
 
+    <div class="weave" aria-hidden="true"></div>
+
     <section id="about" class="band">
       <div class="mx-auto max-w-[82.5rem]">
         <div class="grid gap-x-[clamp(2rem,5vw,5rem)] gap-y-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)] lg:items-start">
           <div>
-            <div class="logo-badge mb-7 w-[min(18.75rem,60vw)]" role="img" aria-label="Σήμα: Λαογραφικός Όμιλος Χανίων"></div>
-            <h2 class="text-title" data-en="A circle open since 1984">Ένας κύκλος ανοιχτός από το 1984</h2>
+            <div class="logo-badge mb-7 text-primary max-sm:mx-auto w-[min(13rem,50vw)]" role="img" aria-label="Σήμα: Λαογραφικός Όμιλος Χανίων"></div>
+            <h2 class="text-title max-sm:text-center" data-en="A circle open since 1984">Ένας κύκλος ανοιχτός από το 1984</h2>
           </div>
-          <div class="max-w-[42em] space-y-4 text-lg xl:text-xl">
-            <p data-en="Yannis Agiasmenakis founded the group with a circle of dancers, to keep the dances and customs of Crete and Greece alive. Today he runs it with Stella Agiasmenaki.">Ο Γιάννης Αγιασμενάκης ίδρυσε τον όμιλο με μια παρέα χορευτών, για να μείνουν ζωντανοί οι χοροί και τα έθιμα της Κρήτης και της Ελλάδας. Σήμερα τον οδηγεί μαζί με τη Στέλλα Αγιασμενάκη.</p>
+          <div class="max-w-[42em]">
+            <p class="font-display text-[clamp(1.25rem,1.7vw,1.5rem)] leading-normal" data-en="Yannis Agiasmenakis founded the group with a circle of dancers, to keep the dances and customs of Crete and Greece alive. Today he runs it with Stella Agiasmenaki.">Ο Γιάννης Αγιασμενάκης ίδρυσε τον όμιλο με μια παρέα χορευτών, για να μείνουν ζωντανοί οι χοροί και τα έθιμα της Κρήτης και της Ελλάδας. Σήμερα τον οδηγεί μαζί με τη Στέλλα Αγιασμενάκη.</p>
+            <div class="ornament my-6" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 1l5 5-5 5-5-5zM18 7l5 5-5 5-5-5zM12 13l5 5-5 5-5-5zM6 7l5 5-5 5-5-5z"/></svg></div>
             <p data-en="Children and adults learn here, and dance at festivals, events and weddings, from the old harbour of Chania to South Korea.">Εδώ μαθαίνουν παιδιά και ενήλικες, και χορεύουν σε φεστιβάλ, εκδηλώσεις και γάμους, από το παλιό λιμάνι των Χανίων ως τη Νότια Κορέα.</p>
           </div>
         </div>
 
         <!-- One big picture with two smaller ones beside it, so that they do not
              stack up and eat the page. Every cell comes out 4:3. -->
-        <div class="mt-[clamp(2.5rem,5vw,4rem)] grid gap-3.5 sm:aspect-2/1 sm:grid-cols-3 sm:grid-rows-2">
-          <img class="unfold size-full min-h-0 object-cover max-sm:h-auto max-sm:aspect-16/10 sm:col-span-2 sm:row-span-2" src="photo/group.jpg" width="1800" height="1002" loading="lazy" alt="Εννέα χορευτές και χορεύτριες του ομίλου με κρητικές φορεσιές">
-          <img class="unfold size-full min-h-0 object-cover max-sm:h-auto max-sm:aspect-16/10" src="photo/stage-men.jpg" width="1800" height="1202" loading="lazy" alt="Χορευτές με κρητικές φορεσιές σε σκηνή φεστιβάλ" style="object-position:50% 40%">
-          <img class="unfold size-full min-h-0 object-cover max-sm:h-auto max-sm:aspect-16/10" src="photo/capes.jpg" width="1050" height="1400" loading="lazy" alt="Τρεις χορευτές με σαρίκι, κάπα και μαχαίρι στη μέση" style="object-position:50% 35%">
+        <div class="mt-[clamp(2.5rem,5vw,4rem)] grid grid-cols-2 gap-3.5 sm:aspect-2/1 sm:grid-cols-3 sm:grid-rows-2">
+          <img class="appear size-full min-h-0 object-cover col-span-2 max-sm:h-auto max-sm:aspect-16/10 sm:row-span-2" src="photo/group.jpg" width="1800" height="1002" loading="lazy" alt="Εννέα χορευτές και χορεύτριες του ομίλου με κρητικές φορεσιές">
+          <img class="appear size-full min-h-0 object-cover max-sm:h-auto max-sm:aspect-square" src="photo/stage-men.jpg" width="1800" height="1202" loading="lazy" alt="Χορευτές με κρητικές φορεσιές σε σκηνή φεστιβάλ" style="object-position:50% 40%">
+          <img class="appear size-full min-h-0 object-cover max-sm:h-auto max-sm:aspect-square" src="photo/capes.jpg" width="1050" height="1400" loading="lazy" alt="Τρεις χορευτές με σαρίκι, κάπα και μαχαίρι στη μέση" style="object-position:50% 35%">
         </div>
 
-        <dl class="mt-[clamp(2.5rem,5vw,4rem)] grid grid-cols-2 gap-x-7 gap-y-8 border-t-3 border-base-content pt-8 md:grid-cols-4">
+        <div class="ornament my-[clamp(2rem,4vw,3rem)]" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 1l5 5-5 5-5-5zM18 7l5 5-5 5-5-5zM12 13l5 5-5 5-5-5zM6 7l5 5-5 5-5-5z"/></svg></div>
+
+        <dl class="grid grid-cols-2 gap-x-7 gap-y-8 md:grid-cols-4">
           <div>
-            <dt class="font-display text-[clamp(1.875rem,3vw,2.75rem)] leading-none">1984</dt>
+            <dt class="font-display text-[clamp(1.5rem,2vw,1.875rem)] leading-none">1984</dt>
             <dd class="mt-2 text-base-content/75" data-en="The year the circle started">Η χρονιά που άνοιξε ο κύκλος</dd>
           </div>
           <div>
-            <dt class="font-display text-[clamp(1.875rem,3vw,2.75rem)] leading-none" data-en="4 groups">4 τμήματα</dt>
+            <dt class="font-display text-[clamp(1.5rem,2vw,1.875rem)] leading-none" data-en="4 groups">4 τμήματα</dt>
             <dd class="mt-2 text-base-content/75" data-en="Children, teenagers and adults">Παιδιά, έφηβοι και ενήλικες</dd>
           </div>
           <div>
-            <dt class="font-display text-[clamp(1.875rem,3vw,2.75rem)] leading-none" data-en="Akrotiri">Ακρωτήρι</dt>
+            <dt class="font-display text-[clamp(1.5rem,2vw,1.875rem)] leading-none" data-en="Akrotiri">Ακρωτήρι</dt>
             <dd class="mt-2 text-base-content/75" data-en="The classes are in Pithari">Εκεί γίνονται τα μαθήματα, στο Πιθάρι</dd>
           </div>
           <div>
-            <dt class="font-display text-[clamp(1.875rem,3vw,2.75rem)] leading-none" data-en="Cheonan">Cheonan</dt>
+            <dt class="font-display text-[clamp(1.5rem,2vw,1.875rem)] leading-none" data-en="Cheonan">Cheonan</dt>
             <dd class="mt-2 text-base-content/75" data-en="Our furthest stage, in South Korea">Η πιο μακρινή μας σκηνή, στη Νότια Κορέα</dd>
           </div>
         </dl>
       </div>
     </section>
 
-    <!-- Dances: names on the left, picture on the right, at every width -->
+    <!-- Dances: names on the left, picture on the right. On phones the picture is
+         on top at full width, and the names are buttons under it. -->
     <section id="dances" class="band bg-primary text-primary-content">
-      <div class="mx-auto grid max-w-[82.5rem] grid-cols-[minmax(0,1fr)_minmax(0,1.25fr)] gap-x-3.5 sm:grid-cols-[minmax(0,1fr)_minmax(0,1.7fr)] sm:gap-x-6 lg:grid-cols-[minmax(17rem,1fr)_minmax(0,1.9fr)] lg:grid-rows-[auto_1fr_auto] lg:gap-x-[clamp(1.75rem,4.5vw,4.5rem)]">
-        <div class="max-lg:col-span-2">
+      <div class="mx-auto grid max-w-[82.5rem] grid-cols-[minmax(0,1fr)] sm:grid-cols-[minmax(0,1fr)_minmax(0,1.7fr)] sm:gap-x-6 lg:grid-cols-[minmax(17rem,1fr)_minmax(0,1.9fr)] lg:grid-rows-[auto_1fr_auto] lg:gap-x-[clamp(1.75rem,4.5vw,4.5rem)]">
+        <div class="sm:max-lg:col-span-2">
           <p class="eyebrow mb-3.5" data-en="The dances">Οι χοροί</p>
-          <h2 class="text-[clamp(2rem,3.7vw,3.375rem)] leading-[1.1]" data-en="Join the dance">Πιάσου στον χορό</h2>
+          <h2 class="text-title" data-en="Join the dance">Πιάσου στον χορό</h2>
           <p class="mt-3.5 text-lg" data-en="Five dances of Crete, each with its own hold, its own pace and its own story.">Πέντε χοροί της Κρήτης, καθένας με το δικό του πιάσιμο, τον δικό του ρυθμό και τη δική του ιστορία.</p>
         </div>
-        <ul id="dance-names" class="mt-6 divide-y divide-primary-content/35 border-y border-primary-content/35 lg:self-start"></ul>
-        <div id="dance-media" class="reel relative mt-6 min-h-75 overflow-hidden bg-neutral lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:mt-0 lg:aspect-video lg:max-h-[calc(100vh-14.375rem)] lg:min-h-0 lg:w-full">
+        <ul id="dance-names" class="mt-6 max-sm:order-2 max-sm:mt-3.5 max-sm:flex max-sm:flex-wrap max-sm:gap-2 sm:divide-y sm:divide-primary-content/35 sm:border-y border-primary-content/35 lg:self-start"></ul>
+        <div id="dance-media" class="reel relative mt-6 overflow-hidden max-sm:order-1 max-sm:aspect-4/3 sm:min-h-75 bg-neutral lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:mt-0 lg:aspect-video lg:max-h-[calc(100vh-14.375rem)] lg:min-h-0 lg:w-full">
           <button id="stop" class="btn btn-square absolute top-3 right-3 z-2 size-11 border-neutral-content bg-neutral/70 text-neutral-content" hidden></button>
         </div>
-        <div id="dance-texts" class="lines mt-4 grid text-base max-lg:col-span-2 sm:text-lg lg:col-start-2" aria-live="polite"></div>
+        <div id="dance-texts" class="lines mt-4 grid max-sm:order-3 sm:max-lg:col-span-2 lg:col-start-2" aria-live="polite"></div>
       </div>
-      <p class="mx-auto mt-4 max-w-[82.5rem] text-sm opacity-70" data-en="Stand-in pictures: they do not all show the dance they are under.">Προσωρινές εικόνες: δεν δείχνουν όλες τον χορό που γράφουν.</p>
     </section>
 
     <section id="classes" class="band">
@@ -124,36 +129,27 @@
         <div class="grid gap-x-[clamp(2rem,5vw,5rem)] gap-y-8 lg:grid-cols-[minmax(0,1.05fr)_minmax(0,1fr)] lg:items-center">
           <div>
             <h2 class="text-title" data-en="It starts with one step">Όλα αρχίζουν με ένα βήμα</h2>
-            <p class="mt-5 max-w-[42em] text-xl xl:text-2xl" data-en="Cretan dance classes in Pithari, Akrotiri. You don't need to know the steps. That is what the class is for.">Μαθήματα κρητικών χορών στο Πιθάρι Ακρωτηρίου. Δεν χρειάζεται να ξέρεις τα βήματα. Γι’ αυτό είναι το μάθημα.</p>
+            <p class="mt-5 max-w-[42em] text-lg" data-en="Cretan dance classes in Pithari, Akrotiri. You don't need to know the steps. That is what the class is for.">Μαθήματα κρητικών χορών στο Πιθάρι Ακρωτηρίου. Δεν χρειάζεται να ξέρεις τα βήματα. Γι’ αυτό είναι το μάθημα.</p>
           </div>
           <div class="grid grid-cols-2 gap-3.5">
-            <img class="unfold aspect-4/5 w-full object-cover" src="photo/class-steps.jpg" width="1600" height="1200" loading="lazy" alt="Ενήλικες μαθαίνουν τα βήματα ενός κρητικού χορού στην αίθουσα" style="object-position:45% 50%">
-            <img class="unfold aspect-4/5 w-full object-cover" src="photo/class-circle.jpg" width="1600" height="1200" loading="lazy" alt="Μαθητές πιασμένοι στον κύκλο κατά τη διάρκεια του μαθήματος" style="object-position:40% 50%">
+            <img class="appear aspect-4/5 w-full object-cover" src="photo/class-steps.jpg" width="1600" height="1200" loading="lazy" alt="Ενήλικες μαθαίνουν τα βήματα ενός κρητικού χορού στην αίθουσα" style="object-position:45% 50%">
+            <img class="appear aspect-4/5 w-full object-cover" src="photo/class-circle.jpg" width="1600" height="1200" loading="lazy" alt="Μαθητές πιασμένοι στον κύκλο κατά τη διάρκεια του μαθήματος" style="object-position:40% 50%">
           </div>
         </div>
-        <ul id="class-list" class="my-8 divide-y divide-base-300 border-t-3 border-b border-t-base-content border-b-base-300"></ul>
-        <div class="grid items-center gap-8 sm:grid-cols-[1fr_auto]">
-          <div>
-            <div class="flex flex-wrap items-center gap-x-6 gap-y-4">
-              <a class="btn btn-primary btn-lg" href="#contact" data-en="Ask for a trial class">Ζήτησε δοκιμαστικό μάθημα</a>
-              <a class="font-display text-[1.625rem] leading-tight hover:underline" href="tel:+306984303901">698 430 3901</a>
-            </div>
-            <p class="mt-4 text-sm text-base-content/70" data-en="Sample timetable: these are not the real days and times.">Δείγμα προγράμματος: δεν είναι οι πραγματικές μέρες και ώρες.</p>
-          </div>
-          <img class="unfold w-[min(14rem,55vw)] border border-base-300" src="photo/poster.jpg" width="682" height="1024" loading="lazy" alt="Αφίσα: Αγιασμενάκης, Σχολές Χορού — Μαθήματα κρητικών χορών στο Πιθάρι Ακρωτηρίου, τηλέφωνα 6984303901 και 6906568782">
-        </div>
+        <ul id="class-list" class="mt-10 divide-y divide-base-300 border-t-3 border-b border-t-accent border-b-base-300"></ul>
       </div>
     </section>
 
-    <section id="place" class="band pt-0!">
-      <div class="mx-auto grid max-w-[82.5rem] items-center gap-x-[clamp(2rem,5vw,5rem)] gap-y-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.2fr)]">
-        <div>
-          <p class="eyebrow mb-3.5" data-en="Our place">Ο χώρος μας</p>
-          <h2 class="text-title" data-en="Where the flame is passed on">Εκεί που περνά η φλόγα</h2>
-          <blockquote class="mt-5 mb-4 border-l-3 border-primary pl-4 font-display text-2xl leading-snug xl:text-[1.8125rem]" data-en="“Tradition is not keeping the ashes, but passing on the flame.”">«Παράδοση δεν είναι η διατήρηση της στάχτης, αλλά η μεταφορά της φλόγας.»</blockquote>
-          <p data-en="It is written on our wall, above the stone, the woven cloths and the old objects.">Το γράφει ο τοίχος μας, πάνω από την πέτρα, τα υφαντά και τα παλιά αντικείμενα.</p>
-        </div>
-        <img class="unfold w-full" src="photo/place.jpg" width="1600" height="1150" loading="lazy" alt="Πέτρινος τοίχος με υφαντά, πήλινα, ένα βαρέλι και δύο κούκλες με κρητικές φορεσιές">
+    <!-- Our place: the whole picture, never cropped, with the text beside it.
+         Large screens: 3/4 and 1/4. Medium: half and half. Phones: text first, picture below. -->
+    <section id="place" class="grid items-center bg-base-200 md:grid-cols-2 xl:grid-cols-[3fr_1fr]">
+      <img class="appear h-auto w-full max-md:order-last" src="photo/place.jpg" width="1600" height="1150" loading="lazy" alt="Πέτρινος τοίχος με υφαντά, πήλινα, ένα βαρέλι και δύο κούκλες με κρητικές φορεσιές">
+      <div class="px-[max(5vw,1rem)] py-12 md:px-8 md:py-6 2xl:px-10">
+        <p class="eyebrow mb-3.5" data-en="Our place">Ο χώρος μας</p>
+        <h2 class="text-row" data-en="Where the flame is passed on">Εκεί που περνά η φλόγα</h2>
+        <blockquote class="my-6 max-w-[24em] font-display text-2xl leading-snug md:max-xl:my-4 md:max-xl:text-xl text-balance text-primary" data-en="“Tradition is not keeping the ashes, but passing on the flame.”">«Παράδοση δεν είναι η διατήρηση της στάχτης, αλλά η μεταφορά της φλόγας.»</blockquote>
+        <div class="ornament mb-7 md:max-xl:mb-4" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 1l5 5-5 5-5-5zM18 7l5 5-5 5-5-5zM12 13l5 5-5 5-5-5zM6 7l5 5-5 5-5-5z"/></svg></div>
+        <p class="max-w-[34em]" data-en="It is written on our wall, above the stone, the woven cloths and the old objects.">Το γράφει ο τοίχος μας, πάνω από την πέτρα, τα υφαντά και τα παλιά αντικείμενα.</p>
       </div>
     </section>
 
@@ -162,13 +158,12 @@
         <div class="mr-auto">
           <p class="eyebrow mb-3.5" data-en="Photos">Φωτογραφίες</p>
           <h2 class="text-title" data-en="Our moments">Οι στιγμές μας</h2>
-          <p class="mt-3.5 text-xl" data-en="Shoulder to shoulder, all to the same beat.">Ώμο με ώμο, όλοι στον ίδιο ρυθμό.</p>
+          <p class="mt-3.5 text-lg" data-en="Shoulder to shoulder, all to the same beat.">Ώμο με ώμο, όλοι στον ίδιο ρυθμό.</p>
         </div>
         <button id="prev" class="btn btn-square btn-outline btn-lg border-current text-current hover:bg-neutral-content hover:text-neutral max-sm:hidden" aria-label="Προηγούμενη φωτογραφία">←</button>
         <button id="next" class="btn btn-square btn-outline btn-lg border-current text-current hover:bg-neutral-content hover:text-neutral max-sm:hidden" aria-label="Επόμενη φωτογραφία">→</button>
       </div>
       <div id="photo-list" class="carousel carousel-center gutter mt-8 flex gap-3.5" tabindex="0" role="region" aria-label="Φωτογραφίες"></div>
-      <p class="gutter mt-4 text-sm opacity-70" data-en="The captions are drafts.">Οι τίτλοι είναι πρόχειροι.</p>
     </section>
 
     <section id="events" class="band bg-secondary text-secondary-content">
@@ -178,15 +173,15 @@
           <h2 class="text-title" data-en="Invite us to dance">Κάλεσέ μας να χορέψουμε</h2>
         </div>
         <div>
-          <p class="mb-6 text-xl" data-en="Festivals, weddings, school and town events: tell us the date and the place.">Πανηγύρια, γάμοι, σχολικές και δημοτικές εκδηλώσεις: πες μας πότε και πού.</p>
-          <a class="btn btn-primary btn-lg" href="#contact" data-en="Get in touch">Επικοινώνησε μαζί μας</a>
+          <p class="mb-6 text-lg" data-en="Festivals, weddings, school and town events: tell us the date and the place.">Πανηγύρια, γάμοι, σχολικές και δημοτικές εκδηλώσεις: πες μας πότε και πού.</p>
+          <a class="btn btn-primary" href="#contact" data-en="Get in touch">Επικοινώνησε μαζί μας</a>
         </div>
-        <div class="grid gap-3.5 sm:grid-cols-3 md:col-span-2">
-          <img class="unfold aspect-4/3 w-full object-cover" src="photo/venue.jpg" width="1600" height="1200" loading="lazy" alt="Χορευτές με φορεσιές χορεύουν ανάμεσα σε τραπέζια, σε εκδήλωση">
-          <img class="unfold aspect-4/3 w-full object-cover" src="photo/harbour-women.jpg" width="1800" height="1012" loading="lazy" alt="Χορεύτριες με φορεσιές χορεύουν στο παλιό λιμάνι των Χανίων">
-          <img class="unfold aspect-4/3 w-full object-cover" src="photo/night-stage.jpg" width="1800" height="1350" loading="lazy" alt="Βραδινή παράσταση σε υπαίθρια πίστα πανηγυριού" style="object-position:40% 50%">
+        <div class="grid grid-cols-2 gap-3.5 sm:grid-cols-3 md:col-span-2">
+          <img class="appear aspect-4/3 w-full object-cover max-sm:col-span-2" src="photo/venue.jpg" width="1600" height="1200" loading="lazy" alt="Χορευτές με φορεσιές χορεύουν ανάμεσα σε τραπέζια, σε εκδήλωση">
+          <img class="appear aspect-4/3 w-full object-cover max-sm:aspect-square" src="photo/harbour-women.jpg" width="1800" height="1012" loading="lazy" alt="Χορεύτριες με φορεσιές χορεύουν στο παλιό λιμάνι των Χανίων">
+          <img class="appear aspect-4/3 w-full object-cover max-sm:aspect-square" src="photo/night-stage.jpg" width="1800" height="1350" loading="lazy" alt="Βραδινή παράσταση σε υπαίθρια πίστα πανηγυριού" style="object-position:40% 50%">
         </div>
-        <ul id="event-list" class="divide-y divide-secondary-content/25 border-t-3 border-b border-t-secondary-content border-b-secondary-content/25 md:col-span-2"></ul>
+        <ul id="event-list" class="divide-y divide-secondary-content/25 border-t-3 border-b border-t-accent border-b-secondary-content/25 md:col-span-2"></ul>
       </div>
     </section>
 
@@ -195,28 +190,29 @@
         <div>
           <p class="eyebrow mb-3.5" data-en="Contact">Επικοινωνία</p>
           <h2 class="text-title" data-en="Come and dance with us">Έλα να χορέψουμε</h2>
-          <p class="mt-3.5 max-w-[34em] text-xl" data-en="Call us, or come and find us.">Πάρε μας τηλέφωνο ή έλα να μας βρεις.</p>
-          <dl id="contact-list" class="mt-7 divide-y divide-base-300 border-t-3 border-b border-t-base-content border-b-base-300 text-lg"></dl>
+          <p class="mt-3.5 max-w-[34em] text-lg" data-en="Call us, or come and find us.">Πάρε μας τηλέφωνο ή έλα να μας βρεις.</p>
+          <dl id="contact-list" class="mt-7 divide-y divide-base-300 border-t-3 border-b border-t-accent border-b-base-300"></dl>
         </div>
         <!-- Four squares beside the details, instead of one picture across the
              whole page. Squares crop every photo kindly, tall or wide. -->
         <div class="grid grid-cols-2 gap-3.5 lg:content-start">
-          <img class="unfold aspect-square w-full object-cover" src="photo/harbour-leap.jpg" width="763" height="1400" loading="lazy" alt="Χορευτής στο ταλίμι, στο παλιό λιμάνι των Χανίων" style="object-position:50% 38%">
-          <img class="unfold aspect-square w-full object-cover" src="photo/hands.jpg" width="1200" height="650" loading="lazy" alt="Χέρια χορευτών πιασμένα στον χορό">
-          <img class="unfold aspect-square w-full object-cover" src="photo/crew.jpg" width="1600" height="1200" loading="lazy" alt="Η παρέα του ομίλου πριν από μια εκδήλωση">
-          <img class="unfold aspect-square w-full object-cover" src="photo/stage-trio.jpg" width="1800" height="1200" loading="lazy" alt="Τρεις χορεύτριες με κόκκινες φορεσιές επάνω στη σκηνή" style="object-position:50% 40%">
+          <img class="appear aspect-square w-full object-cover" src="photo/harbour-leap.jpg" width="763" height="1400" loading="lazy" alt="Χορευτής στο ταλίμι, στο παλιό λιμάνι των Χανίων" style="object-position:50% 38%">
+          <img class="appear aspect-square w-full object-cover" src="photo/hands.jpg" width="1200" height="650" loading="lazy" alt="Χέρια χορευτών πιασμένα στον χορό">
+          <img class="appear aspect-square w-full object-cover" src="photo/crew.jpg" width="1600" height="1200" loading="lazy" alt="Η παρέα του ομίλου πριν από μια εκδήλωση">
+          <img class="appear aspect-square w-full object-cover" src="photo/stage-trio.jpg" width="1800" height="1200" loading="lazy" alt="Τρεις χορεύτριες με κόκκινες φορεσιές επάνω στη σκηνή" style="object-position:50% 40%">
         </div>
       </div>
     </section>
   </main>
 
+  <div class="weave" aria-hidden="true"></div>
   <footer class="gutter bg-neutral py-10 text-neutral-content">
-    <div class="mx-auto grid max-w-[82.5rem] gap-8 md:grid-cols-[auto_1fr_auto] md:items-center">
+    <div class="mx-auto grid max-w-[82.5rem] gap-6 max-md:justify-items-center max-md:text-center md:grid-cols-[auto_1fr_auto] md:gap-8 md:items-center">
       <a href="#top" aria-label="Λαογραφικός Όμιλος Χανίων"><span class="logo-badge block w-19"></span></a>
-      <p class="text-sm opacity-75 md:text-center">
-        <span data-en="Pithari, Akrotiri, Chania">Πιθάρι Ακρωτηρίου, Χανιά</span> ·
-        <a class="hover:underline" href="tel:+306984303901">698 430 3901</a> ·
-        <a class="hover:underline" href="mailto:agiasmenaki@yahoo.gr">agiasmenaki@yahoo.gr</a>
+      <p class="font-sans text-sm opacity-75 md:text-center">
+        <span data-en="Pithari, Akrotiri, Chania">Πιθάρι Ακρωτηρίου, Χανιά</span> <span class="max-md:hidden">·</span>
+        <a class="hover:underline max-md:mt-1 max-md:block max-md:py-2" href="tel:+306984303901">698 430 3901</a> <span class="max-md:hidden">·</span>
+        <a class="hover:underline max-md:block max-md:py-2" href="mailto:agiasmenaki@yahoo.gr">agiasmenaki@yahoo.gr</a>
       </p>
       <div class="flex gap-2.5 md:justify-self-end">
         <a class="btn btn-square btn-outline border-neutral-content/35 text-neutral-content hover:bg-neutral-content hover:text-neutral" href="https://www.facebook.com/profile.php?id=100065490369580" target="_blank" rel="noopener" aria-label="Facebook"><svg class="size-5 fill-current" aria-hidden="true"><use href="#i-facebook"/></svg></a>

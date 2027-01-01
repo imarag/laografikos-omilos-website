@@ -30,15 +30,14 @@ Before you commit, run `npm run build`. Never edit `css/site.css` by hand, it is
 ## Colours and themes
 
 No colour is written in the page itself. Everything uses the daisyUI names (`primary`, `secondary`,
-`neutral`, `base-100` and so on), and the logo too. The page uses the
-ready theme `retro` now. The group's own theme, `omilos`, is in `src/theme.css`.
+`neutral`, `base-100` and so on), and the logo too. The page uses
+the group's own theme, `omilos`, which is in `src/theme.css`.
 
 To change the colours:
 
 1. Make a theme at https://daisyui.com/theme-generator/ and name it `omilos`.
 2. Copy its CSS and replace the block in `src/theme.css` with it.
-3. Set `data-theme="omilos"` at the top of `index.html`.
-4. Run `npm run build`.
+3. Run `npm run build`.
 
 | Name | Where it shows |
 | --- | --- |

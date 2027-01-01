@@ -1,12 +1,19 @@
 /* Everything on the page that changes often. Each text comes twice: Greek, then English. */
 
-/* [picture, video or '', part of the picture to keep, name, name, text, text]. Pictures are stand-ins. */
+/* [picture, video or '', part of the picture to keep, name, name, text, text, three facts].
+   Each fact is [label, label, value, value]. Pictures are stand-ins.
+   To add a video, put it in dance/ and write e.g. 'dance/siganos.mp4' in the second place. */
 const DANCES = [
-['photo/harbour-women.jpg','','45% 45%','Χανιώτικος συρτός','Chaniotikos syrtos','Ο χορός του τόπου μας. Βήματα χαμηλά και συρτά, χέρια πιασμένα στο ύψος των ώμων, κι ο πρώτος αυτοσχεδιάζει.','The dance of our own region. Low, gliding steps, hands held at shoulder height, and a leader who improvises.'],
-['photo/shoulders.jpg','','50% 60%','Σιγανός','Siganos','Αργός, σχεδόν σαν περπάτημα. Οι χορευτές πιάνονται από τους ώμους.','Slow, almost a walk. The dancers hold each other by the shoulders.'],
-['dance/pentozali.jpg','dance/pentozali.mp4','88% 50%','Πεντοζάλι','Pentozali','Γρήγορο και πολεμικό. Η παράδοση το συνδέει με την επανάσταση του Δασκαλογιάννη, το 1770.','Fast and warlike. Tradition links it to the revolt of Daskalogiannis in 1770.'],
-['photo/stage-four.jpg','','50% 45%','Μαλεβιζιώτης','Maleviziotis','Από το Μαλεβίζι του Ηρακλείου. Οκτώ βήματα μπρος, οκτώ πίσω, και πηδήματα.','From Malevizi, near Heraklion. Eight steps forward, eight back, and plenty of leaps.'],
-['photo/lights.jpg','','40% 60%','Σούστα','Sousta','Ζευγάρια αντικριστά. Ένας χορός που διηγείται έναν έρωτα.','Couples, face to face. A dance that tells a love story.']
+['photo/harbour-women.jpg','','45% 45%','Χανιώτικος συρτός','Chaniotikos syrtos','Ο χορός του τόπου μας. Βήματα χαμηλά και συρτά, χέρια πιασμένα στο ύψος των ώμων, κι ο πρώτος αυτοσχεδιάζει.','The dance of our own region. Low, gliding steps, hands held at shoulder height, and a leader who improvises.',
+  [['Τόπος','Region','Χανιά','Chania'], ['Πιάσιμο','Hold','Χέρια στο ύψος των ώμων','Hands at shoulder height'], ['Βήμα','Step','Χαμηλό και συρτό','Low and gliding']]],
+['photo/shoulders.jpg','','50% 60%','Σιγανός','Siganos','Αργός, σχεδόν σαν περπάτημα. Οι χορευτές πιάνονται από τους ώμους.','Slow, almost a walk. The dancers hold each other by the shoulders.',
+  [['Ρυθμός','Pace','Αργός','Slow'], ['Πιάσιμο','Hold','Από τους ώμους','By the shoulders'], ['Βήμα','Step','Σχεδόν περπάτημα','Almost a walk']]],
+['dance/pentozali.jpg','dance/pentozali.mp4','88% 50%','Πεντοζάλι','Pentozali','Γρήγορο και πολεμικό. Η παράδοση το συνδέει με την επανάσταση του Δασκαλογιάννη, το 1770.','Fast and warlike. Tradition links it to the revolt of Daskalogiannis in 1770.',
+  [['Ρυθμός','Pace','Γρήγορος','Fast'], ['Χαρακτήρας','Character','Πολεμικός','Warlike'], ['Παράδοση','Tradition','Επανάσταση του 1770','Revolt of 1770']]],
+['photo/stage-four.jpg','','50% 45%','Μαλεβιζιώτης','Maleviziotis','Από το Μαλεβίζι του Ηρακλείου. Οκτώ βήματα μπρος, οκτώ πίσω, και πηδήματα.','From Malevizi, near Heraklion. Eight steps forward, eight back, and plenty of leaps.',
+  [['Τόπος','Region','Μαλεβίζι Ηρακλείου','Malevizi, Heraklion'], ['Βήματα','Steps','Οκτώ μπρος, οκτώ πίσω','Eight forward, eight back'], ['Χαρακτήρας','Character','Με πηδήματα','Full of leaps']]],
+['photo/lights.jpg','','40% 60%','Σούστα','Sousta','Ζευγάρια αντικριστά. Ένας χορός που διηγείται έναν έρωτα.','Couples, face to face. A dance that tells a love story.',
+  [['Χορευτές','Dancers','Ζευγάρια','Couples'], ['Θέση','Position','Αντικριστά','Face to face'], ['Θέμα','Theme','Ο έρωτας','Love']]]
 ];
 
 /* SAMPLE: invented until the real timetable arrives. [group, group, text, text, days, days, hours] */
@@ -35,7 +42,7 @@ const PHOTOS = [
 ['class-circle',1.333,'40% 50%','Στο μάθημα','In class','Πιθάρι Ακρωτηρίου, Τρίτη βράδυ','Pithari, Akrotiri, on a weeknight'],
 ['stage-red',1.500,'50% 50%','Στη μεγάλη σκηνή','On the big stage','Νότια Κορέα','South Korea'],
 ['spin',0.677,'50% 45%','Η στροφή','The turn','Η φορεσιά χορεύει κι αυτή','The costume dances too'],
-['capes',0.750,'50% 40%','Με τη σαρίκα και την κάπα','In sariki and cape','Πριν από την παρέλαση','Before the parade'],
+['capes',0.750,'50% 40%','Με το σαρίκι και την κάπα','In sariki and cape','Πριν από την παρέλαση','Before the parade'],
 ['stage-men',1.498,'50% 45%','Στη σειρά, μπροστά','In line, out front','Οι άντρες ανοίγουν τον χορό','The men open the dance'],
 ['palace',1.333,'50% 50%','Στο παλάτι','At the palace','Γκιονγκμπόκγκουνγκ, Σεούλ','Gyeongbokgung, Seoul'],
 ['crowd',1.523,'50% 50%','Το πήδημα','The leap','Ένα χέρι τον κρατά, όλοι κοιτούν','One hand holds him, everyone watches'],

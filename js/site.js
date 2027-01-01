@@ -5,28 +5,29 @@ const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 /* ---- Fill the page from content.js ---- */
 
-$('dance-names').innerHTML = DANCES.map(d => `<li><button class="group/name flex min-h-14 w-full cursor-pointer items-center py-1.5 text-left font-display text-[1.1875rem] leading-tight opacity-80 transition-opacity before:h-0.5 before:w-0 before:flex-none before:bg-current before:transition-all hover:opacity-100 aria-pressed:opacity-100 aria-pressed:before:mr-2 aria-pressed:before:w-3 sm:text-[clamp(1.4375rem,2.3vw,2.125rem)] sm:aria-pressed:before:mr-3 sm:aria-pressed:before:w-7" ${t(d[3], d[4])}</button></li>`).join('');
-$('dance-texts').innerHTML = DANCES.map(d => `<p class="max-w-[38em]" ${t(d[5], d[6])}</p>`).join('');
+$('dance-names').innerHTML = DANCES.map(d => `<li><button class="flex min-h-11 cursor-pointer items-center font-display text-base leading-tight transition max-sm:border max-sm:border-primary-content/50 max-sm:px-3.5 max-sm:before:hidden max-sm:aria-pressed:bg-primary-content max-sm:aria-pressed:text-primary sm:min-h-12 sm:w-full sm:py-1.5 sm:text-left sm:opacity-80 before:h-0.5 before:w-0 before:flex-none before:bg-current before:transition-all hover:opacity-100 aria-pressed:opacity-100 sm:text-[clamp(1.25rem,1.7vw,1.5rem)] sm:aria-pressed:before:mr-3 sm:aria-pressed:before:w-7" ${t(d[3], d[4])}</button></li>`).join('');
+$('dance-texts').innerHTML = DANCES.map(d => `<div><p class="max-w-[38em]" ${t(d[5], d[6])}</p>
+  <dl class="mt-4 grid gap-x-8 gap-y-2 sm:grid-cols-3">${d[7].map(f => `<div class="max-sm:grid max-sm:grid-cols-[6.5em_1fr] max-sm:items-baseline"><dt class="text-sm opacity-75" ${t(f[0], f[1])}</dt><dd ${t(f[2], f[3])}</dd></div>`).join('')}</dl></div>`).join('');
 $('dance-media').insertAdjacentHTML('afterbegin', DANCES.map(d => d[1]
   ? `<video muted loop playsinline preload="none" poster="${d[0]}" src="${d[1]}" style="object-position:${d[2]}"></video>`
   : `<img alt="" src="${d[0]}" style="object-position:${d[2]}">`).join(''));
 
-$('class-list').innerHTML = CLASSES.map(c => `<li class="grid grid-cols-2 items-baseline gap-x-7 gap-y-2 py-6 md:grid-cols-[1.1fr_1.6fr_1fr]">
-  <h3 class="text-row max-md:col-span-2" ${t(c[0], c[1])}</h3>
-  <p class="max-md:col-span-2" ${t(c[2], c[3])}</p>
-  <div class="max-md:col-span-2"><b class="block font-display text-[1.625rem] leading-tight font-normal">${c[6]}</b><span ${t(c[4], c[5])}</span></div></li>`).join('');
+$('class-list').innerHTML = CLASSES.map(c => `<li class="grid grid-cols-[1fr_auto] items-baseline gap-x-5 gap-y-1.5 py-5 md:gap-x-7 md:grid-cols-[1.1fr_1.6fr_1fr]">
+  <h3 class="text-row" ${t(c[0], c[1])}</h3>
+  <p class="max-md:order-last max-md:col-span-2" ${t(c[2], c[3])}</p>
+  <div class="max-md:text-right"><b class="block font-display text-lg leading-tight font-normal">${c[6]}</b><span ${t(c[4], c[5])}</span></div></li>`).join('');
 
 $('event-list').innerHTML = EVENTS.map(e => `<li class="grid items-baseline gap-x-7 gap-y-1 py-5 md:grid-cols-[9em_1.3fr_1fr]">
-  <span ${t(e[0], e[1])}</span><h3 class="text-2xl leading-tight xl:text-3xl" ${t(e[2], e[3])}</h3><span ${t(e[4], e[5])}</span></li>`).join('');
+  <span class="max-md:text-sm max-md:opacity-75" ${t(e[0], e[1])}</span><h3 class="text-lg leading-snug xl:text-xl" ${t(e[2], e[3])}</h3><span class="max-md:text-sm max-md:opacity-75" ${t(e[4], e[5])}</span></li>`).join('');
 
 $('contact-list').innerHTML = CONTACT.map(([a, b, v, w, url]) => {
-  const look = !url ? '' : url.startsWith('tel') ? 'font-display text-[1.625rem] leading-tight hover:underline' : 'underline underline-offset-4';
-  return `<div class="grid grid-cols-[6.5em_1fr] gap-3 py-4 md:grid-cols-[8em_1fr]"><dt class="text-base-content/75" ${t(a, b)}</dt><dd class="min-w-0 break-words">${url ? `<a class="${look}" href="${url}" ${t(v, w)}</a>` : `<span ${t(v, w)}</span>`}</dd></div>`;
+  const look = !url ? '' : url.startsWith('tel') ? 'font-display text-lg leading-tight hover:underline' : 'underline underline-offset-4';
+  return `<div class="relative grid grid-cols-[6.5em_1fr] gap-3 py-4 md:grid-cols-[8em_1fr]"><dt class="text-base-content/75" ${t(a, b)}</dt><dd class="min-w-0 break-words">${url ? `<a class="${look} after:absolute after:inset-0" href="${url}" ${t(v, w)}</a>` : `<span ${t(v, w)}</span>`}</dd></div>`;
 }).join('');
 
 $('photo-list').innerHTML = PHOTOS.map(([file, ratio, focus, a, b, c, d]) => `<figure class="carousel-item group/photo relative h-[clamp(21rem,62vh,37.5rem)] w-[min(82vw,calc(clamp(21rem,62vh,37.5rem)*var(--r)))] overflow-hidden after:absolute after:inset-0 after:bg-linear-to-b after:from-transparent after:from-50% after:to-(--shade)/85 after:to-90%" style="--r:${ratio}">
-  <img class="size-full object-cover motion-safe:transition-transform motion-safe:duration-1000 motion-safe:group-hover/photo:scale-105" loading="lazy" src="photo/${file}.jpg" alt="" style="object-position:${focus}">
-  <figcaption class="absolute inset-x-6 bottom-5 z-1 text-lg text-neutral-content text-lift"><b class="mb-1.5 block font-display text-[1.75rem] leading-tight font-normal" ${t(a, b)}</b><span ${t(c, d)}</span></figcaption></figure>`).join('');
+  <img class="size-full object-cover" loading="lazy" src="photo/${file}.jpg" alt="" style="object-position:${focus}">
+  <figcaption class="absolute inset-x-6 bottom-5 z-1 text-base text-neutral-content text-lift"><b class="mb-1.5 block font-display text-[1.375rem] leading-tight font-normal" ${t(a, b)}</b><span ${t(c, d)}</span></figcaption></figure>`).join('');
 
 /* ---- Language: Greek is in the page, English in data-en ---- */
 
@@ -67,7 +68,7 @@ const spy = new IntersectionObserver(es => es.forEach(e => links.forEach(a => {
 })), { rootMargin: '-45% 0px -50% 0px' });
 links.forEach(a => spy.observe($(a.hash.slice(1))));
 
-const onScroll = () => { past = scrollY > $('top').offsetHeight - 64; paintBar(); };
+const onScroll = () => { past = scrollY >= $('top').offsetHeight - 160; paintBar(); };
 addEventListener('scroll', onScroll, { passive: true });
 addEventListener('resize', onScroll);
 onScroll();
@@ -111,20 +112,23 @@ const show = i => {
   dance = i;
   play();
 };
+let wait;
 names.forEach((b, i) => {
-  b.onclick = () => show(i);
-  b.onpointerenter = e => { if (e.pointerType == 'mouse') show(i); };
+  b.onclick = () => { clearTimeout(wait); show(i); };
+  /* a short wait, so that a mouse just passing over the names changes nothing */
+  b.onpointerenter = e => { if (e.pointerType == 'mouse') { clearTimeout(wait); wait = setTimeout(show, 150, i); } };
+  b.onpointerleave = () => clearTimeout(wait);
 });
 stop.onclick = () => { paused = !paused; play(); };
 show(2);
 new IntersectionObserver(([e]) => { inView = e.isIntersecting; play(); }, { threshold: .25 }).observe(reel);
 
-/* ---- Photos that open up once ---- */
+/* ---- Photos that appear slowly, once ---- */
 
 const seen = new IntersectionObserver(es => es.forEach(e => {
   if (e.isIntersecting) { e.target.setAttribute('data-seen', ''); seen.unobserve(e.target); }
 }), { threshold: .2 });
-document.querySelectorAll('.unfold').forEach(e => seen.observe(e));
+document.querySelectorAll('.appear').forEach(e => seen.observe(e));
 
 /* ---- Photo carousel: arrows and arrow keys ---- */
 
